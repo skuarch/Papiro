@@ -1,0 +1,14 @@
+La pagina web debe de mostrar informacion relacionada a la empresa de Papiro.
+cuales son los objetivos a corto plazo.
+cuales son los objetivos a largo plazo.
+informacion acerca de los productos.
+debe de tener una forma de contacto.
+debe de tener una forma de realizar pedidos.
+
+
+
+quiero crear un catalogo para mostrar las servilletas
+este catalogo debe de usar los colores de papiro
+cada hoja del catalogo debe de tener un estilo moderno
+el catalogo se imprimira fisicamente y tambien sera virtual
+en la parte final debe de tener 3 hojas en blanco

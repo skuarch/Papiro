@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papiro | Papelería y suministros para tu empresa</title>
+<meta name="description" content="Papiro: papelería, material de oficina y soluciones de papel para empresas y escuelas en Zapopan, Jalisco.">
+<style>
+:root{--cyan:#70D6FF;--sand:#EFD6AC;--navy:#2C365E;--slate:#484D6D;--rose:#C5979D;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#fff;line-height:1.6}
+img,svg{max-width:100%}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:80px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.lead{color:var(--slate);max-width:60ch;margin-bottom:40px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);background:var(--sand);padding:6px 14px;border-radius:99px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(44,54,94,.2)}
+.btn-primary{background:var(--cyan);color:var(--navy)}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-dark{background:var(--navy);color:#fff}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.5rem;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--rose));display:inline-block}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{color:var(--slate);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--navy)}
+.menu{display:none;background:none;border:0;font-size:1.8rem;color:var(--navy);cursor:pointer}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy),var(--slate));color:#fff;position:relative;overflow:hidden;padding:100px 0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.hero::before{width:420px;height:420px;background:var(--cyan);opacity:.18;right:-100px;top:-120px}
+.hero::after{width:300px;height:300px;background:var(--rose);opacity:.25;right:12%;bottom:-140px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:20px}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:1.15rem;opacity:.9;max-width:52ch;margin-bottom:32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:grid;gap:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:20px 24px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:2rem;color:var(--sand)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #ececf3;border-radius:var(--r);padding:28px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(44,54,94,.12)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.card:nth-child(4n+1) .ico{background:var(--cyan)}
+.card:nth-child(4n+2) .ico{background:var(--sand)}
+.card:nth-child(4n+3) .ico{background:var(--rose)}
+.card:nth-child(4n+4) .ico{background:#d9dcec}
+.card h3{margin-bottom:8px;font-size:1.2rem}
+.card p{color:var(--slate);font-size:.95rem}
+.soft{background:#f6f7fb}
+/* about */
+.mv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.mv .card{border:0}
+.mv .m{background:var(--navy);color:#fff}
+.mv .v{background:var(--sand)}
+.mv .m p{color:#dfe3f5}
+.mv h3{font-size:1.5rem}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.vals span{background:#fff;border:1px solid #e3e5f0;padding:8px 18px;border-radius:99px;font-weight:600;color:var(--slate)}
+/* catalog */
+.catalog{background:linear-gradient(135deg,var(--cyan),#a8e6ff);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.catalog p{color:var(--navy);margin-bottom:24px;max-width:48ch}
+.book{aspect-ratio:3/4;max-width:220px;margin-inline:auto;background:var(--navy);border-radius:10px 20px 20px 10px;color:#fff;padding:26px 20px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:-10px 14px 30px rgba(44,54,94,.35),inset 8px 0 0 rgba(255,255,255,.12);transform:rotate(4deg)}
+.book b{font-size:1.6rem}
+.book small{color:var(--sand)}
+/* team + contact */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-bottom:60px}
+.person{display:flex;align-items:center;gap:16px}
+.av{width:60px;height:60px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+.person small{color:var(--slate)}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.info li{list-style:none;display:flex;gap:14px;margin-bottom:20px;color:var(--slate)}
+.info b{color:var(--navy);display:block}
+form{background:#fff;border:1px solid #ececf3;border-radius:var(--r);padding:30px;display:grid;gap:16px;box-shadow:0 18px 40px rgba(44,54,94,.08)}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,textarea,select{font:inherit;padding:13px 14px;border:1.5px solid #d9dcec;border-radius:12px;color:var(--navy);width:100%}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(112,214,255,.3)}
+.ok{display:none;background:#e6f8ff;border-radius:12px;padding:12px 14px;color:var(--navy);font-weight:600}
+footer{background:var(--navy);color:#cfd3ea;padding:36px 0;text-align:center;font-size:.9rem}
+footer b{color:#fff}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+ section{padding:60px 0}
+ .hero .wrap,.catalog,.contact{grid-template-columns:1fr}
+ .catalog{padding:34px 26px}
+ .menu{display:block}
+ nav ul{position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:18px;border-bottom:1px solid #eee;display:none}
+ nav ul.open{display:flex}
+ .book{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#inicio"><i></i>Papiro</a>
+   <button class="menu" aria-label="Abrir menú" id="menu">☰</button>
+   <ul id="links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a class="btn btn-dark" href="#contacto" style="color:#fff;padding:10px 20px">Cotizar</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <span class="tag">Papelería y suministros</span>
+   <h1>El papel que <span>impulsa</span> tu negocio</h1>
+   <p>En Papiro surtimos a empresas, escuelas y despachos con papelería, material de oficina e impresión de calidad, con entregas rápidas y precios por volumen.</p>
+   <div class="cta">
+    <a class="btn btn-primary" href="#contacto">Solicitar cotización</a>
+    <button class="btn btn-ghost" data-download>⬇ Descargar catálogo</button>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>+12 años</b>de experiencia en Jalisco</div>
+   <div class="stat"><b>+850</b>clientes empresariales</div>
+   <div class="stat"><b>24 h</b>entrega en la zona metropolitana</div>
+  </div>
+ </div>
+</section>
+
+<section id="nosotros">
+ <div class="wrap">
+  <span class="tag">Quiénes somos</span>
+  <h2>Una empresa tapatía con visión de futuro</h2>
+  <p class="lead">Nacimos en Zapopan con una idea simple: que conseguir lo que tu oficina necesita sea fácil, rápido y confiable. Hoy acompañamos a cientos de empresas con un trato cercano y un catálogo en constante crecimiento.</p>
+  <div class="mv">
+   <div class="card m"><h3>Misión</h3><p>Proveer papelería, suministros y servicios de impresión de alta calidad que faciliten el trabajo diario de nuestros clientes, con atención personalizada, precios justos y entregas puntuales.</p></div>
+   <div class="card v"><h3>Visión</h3><p>Ser la empresa de suministros de oficina más confiable de Occidente de México, reconocida por su innovación, su compromiso con el medio ambiente y la satisfacción de sus clientes.</p></div>
+  </div>
+  <div class="vals"><span>Compromiso</span><span>Calidad</span><span>Sustentabilidad</span><span>Cercanía</span><span>Puntualidad</span></div>
+ </div>
+</section>
+
+<section class="soft" id="productos">
+ <div class="wrap">
+  <span class="tag">Lo que ofrecemos</span>
+  <h2>Todo para tu oficina en un solo lugar</h2>
+  <p class="lead">Una selección pensada para empresas, escuelas y profesionistas independientes.</p>
+  <div class="grid">
+   <div class="card rv"><div class="ico">📄</div><h3>Papel y cuadernos</h3><p>Papel bond, couché, cuadernos profesionales y libretas con opción de logotipo.</p></div>
+   <div class="card rv"><div class="ico">✏️</div><h3>Escritura y arte</h3><p>Plumas, marcadores, lápices y material para diseño y manualidades.</p></div>
+   <div class="card rv"><div class="ico">🗂️</div><h3>Archivo y organización</h3><p>Carpetas, folders, archiveros, etiquetas y soluciones de orden.</p></div>
+   <div class="card rv"><div class="ico">🖨️</div><h3>Impresión</h3><p>Tarjetas, papelería corporativa, lonas y volantes en tirajes cortos y grandes.</p></div>
+   <div class="card rv"><div class="ico">🖥️</div><h3>Accesorios de oficina</h3><p>Engrapadoras, calculadoras, organizadores de escritorio y más.</p></div>
+   <div class="card rv"><div class="ico">🌱</div><h3>Línea ecológica</h3><p>Papel reciclado y productos con certificación sustentable.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="catalogo">
+ <div class="wrap">
+  <div class="catalog">
+   <div>
+    <h2>Descarga nuestro catálogo</h2>
+    <p>Conoce productos, presentaciones y precios por volumen. Compártelo con tu equipo de compras.</p>
+    <button class="btn btn-dark" data-download>⬇ Descargar catálogo</button>
+   </div>
+   <div class="book" aria-hidden="true"><small>Edición <span id="yr"></span></small><b>Catálogo<br>Papiro</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="contacto">
+ <div class="wrap">
+  <span class="tag">Nuestro equipo</span>
+  <h2>Personas que te atienden de verdad</h2>
+  <div class="team" style="margin-top:30px">
+   <div class="card person"><div class="av">CC</div><div><b>Cristina Collazo</b><br><small>Coordinadora de cliente</small></div></div>
+   <div class="card person"><div class="av" style="background:var(--slate)">AB</div><div><b>Alfredo Bello</b><br><small>Coordinador de T. I.</small></div></div>
+  </div>
+
+  <h2>Hablemos de tu proyecto</h2>
+  <p class="lead">Déjanos tus datos y te enviaremos una cotización sin compromiso.</p>
+  <div class="contact">
+   <ul class="info">
+    <li><span>📍</span><div><b>Dirección</b>Av. D 575, Capital Norte,<br>Zapopan, Jalisco, México, C. P. 45134</div></li>
+    <li><span>📞</span><div><b>Teléfono</b><a href="tel:+5133157236960" id="tel" style="color:inherit">+51 33 1572 3696</a></div></li>
+    <li><span>🕘</span><div><b>Horario</b>Lunes a viernes, 9:00 a 18:00<br>Sábados, 9:00 a 14:00</div></li>
+   </ul>
+   <form id="lead">
+    <label>Nombre<input name="n" required autocomplete="name"></label>
+    <label>Empresa<input name="e" autocomplete="organization"></label>
+    <label>Teléfono<input name="t" type="tel" required autocomplete="tel"></label>
+    <label>Me interesa<select name="i"><option>Papelería y papel</option><option>Material de oficina</option><option>Impresión</option><option>Otro</option></select></label>
+    <label>Mensaje<textarea name="m" rows="3"></textarea></label>
+    <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+    <div class="ok" id="ok">¡Gracias! Se abrió WhatsApp para enviar tu solicitud.</div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Papiro</b> · Av. D 575, Capital Norte, Zapopan, Jalisco · C. P. 45134<br>© <span id="y2"></span> Papiro. Todos los derechos reservados.</div></footer>
+
+<script>
+// ====== CONFIGURACIÓN ======
+// Número de WhatsApp (solo dígitos, con código de país). Cámbialo si es necesario.
+const WHATSAPP = "5133157236960".replace("5133157236960","513315723696");
+// Si ya tienes un PDF real, pon aquí su ruta (ej. "catalogo-papiro.pdf") y se descargará ese archivo.
+const CATALOGO_PDF = "";
+// ===========================
+const $=s=>document.querySelector(s);
+$("#yr").textContent=$("#y2").textContent=new Date().getFullYear();
+$("#tel").href="tel:+"+WHATSAPP;
+
+$("#menu").onclick=()=>$("#links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+
+// Animación al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+// Descarga del catálogo
+const productos=[
+ ["Papel y cuadernos",[["Papel bond carta 500 hojas","$89"],["Cuaderno profesional 100 h","$42"],["Libreta ejecutiva con logotipo","$135"]]],
+ ["Escritura y arte",[["Pluma gel (caja 12)","$96"],["Marcadores permanentes (6 pzas)","$78"],["Lápices HB (caja 12)","$58"]]],
+ ["Archivo y organización",[["Folders tamaño carta (100 pzas)","$110"],["Carpeta de palanca","$64"],["Etiquetas adhesivas (pliego)","$28"]]],
+ ["Impresión",[["Tarjetas de presentación (500)","$420"],["Volantes tamaño carta (1000)","$690"],["Lona impresa por m²","$180"]]],
+ ["Línea ecológica",[["Papel reciclado carta 500 h","$99"],["Cuaderno ecológico 80 h","$48"]]]
+];
+function construirCatalogo(){
+ const f=productos.map(([c,items])=>`<h2>${c}</h2><table>${items.map(([n,p])=>`<tr><td>${n}</td><td class="p">${p} MXN</td></tr>`).join("")}</table>`).join("");
+ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Catálogo Papiro</title><style>
+ body{font-family:system-ui,sans-serif;color:#2C365E;max-width:780px;margin:auto;padding:40px 24px}
+ header{background:#2C365E;color:#fff;padding:40px;border-radius:16px;margin-bottom:30px}
+ header h1{margin:0;font-size:2.4rem}header p{color:#EFD6AC;margin:6px 0 0}
+ h2{border-left:6px solid #70D6FF;padding-left:12px;margin-top:34px}
+ table{width:100%;border-collapse:collapse}td{padding:10px 8px;border-bottom:1px solid #e3e5f0}.p{text-align:right;font-weight:700;color:#484D6D}
+ footer{margin-top:40px;background:#EFD6AC;padding:18px;border-radius:12px;font-size:.9rem}
+ @media print{body{padding:0}}</style></head><body>
+ <header><h1>Papiro</h1><p>Catálogo de productos ${new Date().getFullYear()}</p></header>${f}
+ <footer><b>Papiro</b> · Av. D 575, Capital Norte, Zapopan, Jalisco, C. P. 45134<br>Tel. +${WHATSAPP.replace(/^(\d{2})(\d{2})(\d{4})(\d{4})$/,"$1 $2 $3 $4")} · Precios de ejemplo, sujetos a cambio. Pregunta por descuentos por volumen.</footer></body></html>`;
+}
+document.querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>{
+ const a=document.createElement("a");
+ if(CATALOGO_PDF){a.href=CATALOGO_PDF;a.download="Catalogo-Papiro.pdf"}
+ else{a.href=URL.createObjectURL(new Blob([construirCatalogo()],{type:"text/html"}));a.download="Catalogo-Papiro.html"}
+ document.body.appendChild(a);a.click();a.remove();
+});
+
+// Formulario -> WhatsApp
+$("#lead").onsubmit=e=>{
+ e.preventDefault();
+ const d=new FormData(e.target);
+ const txt=`Hola, soy ${d.get("n")}${d.get("e")?" de "+d.get("e"):""}. Me interesa: ${d.get("i")}. Teléfono: ${d.get("t")}. ${d.get("m")||""}`;
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(txt),"_blank","noopener");
+ $("#ok").style.display="block";e.target.reset();
+};
+</script>
+</body>
+</html>
